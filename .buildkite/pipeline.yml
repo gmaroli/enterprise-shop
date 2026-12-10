@@ -69,6 +69,7 @@ steps:
       - github_commit_status:
           context: 'buildkite/Claude Review'
     timeout_in_minutes: 20
+    if: build.branch != "main"
     command: |
       bash .buildkite/scripts/run_claude.sh
   - wait: ~
