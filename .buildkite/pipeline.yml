@@ -63,6 +63,15 @@ steps:
       - 'api.log'
       - 'web.log'
     command: bash .buildkite/scripts/ui-tests.sh
+  - label: 'Claude Test on PR'
+    key: claude_review
+    notify:
+      - github_commit_status:
+          context: 'buildkite/Claude Review'
+    timeout_in_minutes: 20
+    if: build.branch != "main"
+    command: |
+      bash .buildkite/scripts/run_claude.sh
   - wait: ~
     continue_on_failure: true
 
