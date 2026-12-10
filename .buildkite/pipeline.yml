@@ -69,7 +69,6 @@ steps:
       - github_commit_status:
           context: 'buildkite/Claude Review'
     timeout_in_minutes: 20
-    if: build.pull_request.id != null
     command: |
       bash .buildkite/scripts/run_claude.sh
   - wait: ~
