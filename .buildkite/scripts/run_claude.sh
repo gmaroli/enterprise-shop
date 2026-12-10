@@ -9,3 +9,8 @@ git fetch --quiet origin "$BASE_BRANCH"
 git diff "origin/${BASE_BRANCH}...HEAD" > pr.diff
 
 echo "Diff has $(wc -l < pr.diff) lines"
+
+if [ -z "${ANTHROPIC_API_KEY:-}" ]; then
+  echo "No ANTHROPIC_API_KEY, so the review is skipped."
+  exit 0
+fi
